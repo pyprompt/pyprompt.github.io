@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // GitHub Pages serves these same files on pyprompt.github.io: send its old links on to pyprompt.app.
+  var PyPromptMoved = location.host === "pyprompt.github.io";
+  if (PyPromptMoved) location.replace("https://pyprompt.app" + location.pathname + location.search + location.hash);
+</script>
 <!-- No script may rewrite this page's address. The App Clip is handed it and
      reads repo and ref from it, so it must still be /open?repo=… when the clip
      opens (Pages may add a slash, /open/?repo=…, which the app also accepts). -->

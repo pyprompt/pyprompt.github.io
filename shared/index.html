@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
+  // GitHub Pages serves these same files on pyprompt.github.io: send its old links on to pyprompt.app.
+  var PyPromptMoved = location.host === "pyprompt.github.io";
+  if (PyPromptMoved) location.replace("https://pyprompt.app" + location.pathname + location.search + location.hash);
+</script>
+<script>
   // First thing on the page, before Safari reads the App Clip tag below: put the
   // link back into the form the app makes, /shared/<id>. The App Clip is handed
   // this page's address, and that form is the one every released version of the
   // app and the clip opens. The id arrives as /shared/?id=<id> because 404.html
   // rewrites the app's links, which Pages cannot serve directly.
   var PyPromptSharedId = new URLSearchParams(location.search).get("id");
-  if (PyPromptSharedId) {
+  if (PyPromptSharedId && !PyPromptMoved) {
     try {
       history.replaceState(null, "", "/shared/" + encodeURIComponent(PyPromptSharedId));
     } catch (e) {}
@@ -63,7 +68,7 @@
     }
     root.classList.add("p-" + platform);
 
-    return { id: id, platform: platform, link: "https://pyprompt.github.io" + path };
+    return { id: id, platform: platform, link: "https://pyprompt.app" + path };
   })();
 </script>
 </head>

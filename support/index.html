@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // GitHub Pages serves these same files on pyprompt.github.io: send its old links on to pyprompt.app.
+  var PyPromptMoved = location.host === "pyprompt.github.io";
+  if (PyPromptMoved) location.replace("https://pyprompt.app" + location.pathname + location.search + location.hash);
+</script>
 <title>PyPrompt — Support</title>
 <meta name="description" content="Support and contact information for PyPrompt, Python for iPhone, iPad, Mac and Apple Vision Pro.">
 <link rel="stylesheet" href="../style.css">

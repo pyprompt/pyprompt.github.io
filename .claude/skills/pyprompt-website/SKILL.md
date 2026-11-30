@@ -49,8 +49,8 @@ package, unchanged), with images in `assets/`.
   browsers a copy-the-link step, and desktops a QR code, which the camera turns
   into the full card.
 - The clip is handed the page's address, and `/shared/<id>` is the form released
-  versions are known to open. The page restores that form in its first script, above the
-  `apple-itunes-app` tag; keep it there.
+  versions are known to open. The page restores that form in its first script after the
+  redirect, above the `apple-itunes-app` tag; keep it there.
 - The notebook picture is drawn in CSS and is not the shared notebook. Keep it
   that way: screenshots go stale with the app's design.
 - None of the App Clip behaviour can be seen from a remote session. After a
@@ -74,8 +74,10 @@ so no 404 redirect is involved, and its CSS reuses `shared/shared.css` plus
 - The association file claims `/open` and `/open/` with any query or none; the
   app validates `repo` and `ref` itself.
 - The site is served twice from this repo: `pyprompt.github.io` by GitHub Pages
-  and `pyprompt.app` by Cloudflare Pages (no build step). The association file
-  covers both. `_headers` gives it a JSON content type on Cloudflare; GitHub
+  and `pyprompt.app` by Cloudflare Pages (no build step). The app claims only
+  `pyprompt.app`: every page's first script sends `pyprompt.github.io` visitors
+  to the same path, query and hash there, and skips the page's own address
+  changes (`PyPromptMoved`). A new page needs that script too. `_headers` gives it a JSON content type on Cloudflare; GitHub
   Pages can't set headers, never publishes `_headers`, and serves the file as
   `application/octet-stream`, which Apple's CDN accepts. Neither domain nor
   Apple's CDN can be fetched from a remote session.

@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // GitHub Pages serves these same files on pyprompt.github.io: send its old links on to pyprompt.app.
+  var PyPromptMoved = location.host === "pyprompt.github.io";
+  if (PyPromptMoved) location.replace("https://pyprompt.app" + location.pathname + location.search + location.hash);
+</script>
 <title>PyPrompt</title>
 <meta name="robots" content="noindex">
 <!-- A shared notebook's link, /shared/<id>, is answered by this file. Messages
@@ -33,7 +38,7 @@
     var match = location.pathname.match(/^\/shared\/([^/?#]+)\/?$/);
     if (match) {
       document.documentElement.className = "redirecting";
-      location.replace("/shared/?id=" + encodeURIComponent(decodeURIComponent(match[1])));
+      if (!PyPromptMoved) location.replace("/shared/?id=" + encodeURIComponent(decodeURIComponent(match[1])));
     }
   })();
 </script>
