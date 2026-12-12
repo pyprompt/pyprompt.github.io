@@ -1,0 +1,7 @@
+Lucide icons (https://lucide.dev), ISC license (LICENSE here), copied unchanged
+from github.com/lucide-icons/lucide at tag 1.91.0, icons/<name>.svg.
+
+Only the icons that /open/project.js maps the app's SF Symbols to are kept: SF
+Symbols may not be used on web pages, so a project's symbol icon shows as its
+Lucide look-alike, and any symbol without one as the letter tile. To add one,
+copy its SVG from the same tag and add a line to `symbols` in project.js.

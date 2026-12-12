@@ -61,14 +61,26 @@ package, unchanged), with images in `assets/`.
 
 `open/index.html` answers repository links, `/open?repo=<owner/project>[&ref=<ref>]`
 (Pages may add the slash: `/open/?repo=…`). Unlike `/shared/` it is a real page,
-so no 404 redirect is involved, and its CSS reuses `shared/shared.css` plus
-`open/open.css`.
+so no 404 redirect is involved. Its CSS is `/style.css` plus `open/open.css`, and
+it borrows only `shared/qrcode.js`.
 
 - Never rewrite its address. The App Clip is handed the page's URL and reads
   `repo` and `ref` from it.
 - `repo` and `ref` come from strangers: validate them the way the app does (the
   rules are in the page's head script), show anything invalid as the
   missing-project state, and insert them with `textContent` only.
+- The header mirrors the app's project page. `open/project.js` shows a fallback
+  at once (initial on the colour the app picks from the repo name), then, for
+  GitHub `owner/project` links only, reads `pyproject.toml` from
+  `raw.githubusercontent.com` at the link's `ref` (else `HEAD`): `[tool.pyprompt]`
+  `name`, `color`, `icon`, `[project]` `name`, `description`, first author. Its
+  TOML reader is small; a file it can't follow keeps the fallback. All of it is
+  strangers' text: `textContent`, clamped lengths, colours only as a known name
+  or `#RRGGBB`, image icons only png/jpg/jpeg at a relative path inside the
+  repo. SF Symbols can't be used on the web: `open/icons/` holds the Lucide
+  look-alikes (see its `SOURCE.txt`).
+- Link previews stay generic: Messages runs no script. Per-project previews
+  would need an edge function in front of `/open`.
 - The page's shareable link, used by Copy Link and the QR code, is on
   `pyprompt.app`, whichever domain the page was opened on.
 - The association file claims `/open` and `/open/` with any query or none; the
