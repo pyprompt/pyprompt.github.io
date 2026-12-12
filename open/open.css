@@ -1,67 +1,371 @@
-/* The repository-link page. Loaded after /style.css and /shared/shared.css,
-   whose layout, platform rules and notebook picture it shares; only what is
-   particular to a project is here. */
+/* The repository-link page, after /style.css: one centred column in the order
+   of the app's project page, and a QR card beside it on a desktop.
 
-/* The project the link names. */
-.project {
-  margin: 0.5rem 0 0.6rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-  overflow-wrap: anywhere;
+   The head script puts classes on <html>: "js", one platform ("p-ios-safari",
+   "p-ios-other", "p-mac", "p-other") and "no-id" when the link names no
+   project. /open/project.js sets the project's tint as --tint-*; until then,
+   and without scripts, it is the site's accent. */
+
+:root {
+  --tint-light: #0a63c9;
+  --tint-dark: #6fa8ff;
+  --tint-text-light: var(--tint-light);
+  --tint-text-dark: var(--tint-dark);
+  --on-tint-light: #ffffff;
+  --on-tint-dark: #0d1f38;
+  --tint: var(--tint-light);
+  --tint-text: var(--tint-text-light);
+  --on-tint: var(--on-tint-light);
+  --bg: #ffffff;
+  --card: #f2f2f7;
 }
 
-.project code {
-  color: var(--fg);
-  font-size: 1em;
-  font-weight: 600;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tint: var(--tint-dark);
+    --tint-text: var(--tint-text-dark);
+    --on-tint: var(--on-tint-dark);
+    --bg: #000000;
+    --card: #1c1c1e;
+  }
 }
 
-/* Without the script the page can't read the link, so there is nothing to show. */
-html:not(.js) .project,
-html:not(.js) #project-source {
+body {
+  padding: 2.5rem 1.25rem 2rem;
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.open-page {
+  max-width: 460px;
+}
+
+.open-layout {
+  display: grid;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+.open-column {
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Desktops get the QR card beside the column. */
+@media (min-width: 52rem) {
+  .open-page {
+    max-width: 800px;
+  }
+
+  .p-mac .open-layout,
+  .p-other .open-layout {
+    grid-template-columns: minmax(0, 460px) 260px;
+    align-items: start;
+  }
+
+  body {
+    padding-top: 5rem;
+  }
+}
+
+.when-no-id,
+.no-id .when-id {
   display: none;
 }
 
-/* A Mac has its own Open in PyPrompt row. */
-.p-mac .installed-ios {
-  display: none;
+.no-id .when-no-id {
+  display: block;
 }
 
-.project-note {
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
+/* The project. */
+
+.project-header {
+  text-align: center;
 }
 
-/* The project picture: a file list in the notebook picture's style. */
-.pj-files {
-  margin: 0;
-  padding: 0.55rem 0.5rem;
-  list-style: none;
-}
-
-.pj-files li {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0.4rem 0.45rem;
-  border-radius: 9px;
-  color: #c9cad1;
-}
-
-.pj-files .pj-main {
-  background: #2a2d36;
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 1.25rem;
+  overflow: hidden;
+  /* An app icon's corner radius. */
+  border-radius: 22.4%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tint) 78%, #ffffff), var(--tint));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
   color: #ffffff;
 }
 
-.pj-icon {
-  width: 14px;
-  height: 17px;
-  border-radius: 3px;
-  background: #5d6068;
+.tile-letter span {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
 }
 
-.pj-icon.py {
-  background: linear-gradient(135deg, #3d7ab8 50%, #f7c844 50%);
+/* A Lucide look-alike of the app's SF Symbol, drawn in white. */
+.tile-symbol::before {
+  content: "";
+  width: 50%;
+  height: 50%;
+  background: #ffffff;
+  -webkit-mask: var(--symbol, url("/open/icons/square-dashed.svg")) center / contain no-repeat;
+  mask: var(--symbol, url("/open/icons/square-dashed.svg")) center / contain no-repeat;
+}
+
+.tile-symbol span,
+.tile-image span {
+  display: none;
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile-image {
+  background: var(--card);
+}
+
+.project-header h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.project-author {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.project-description {
+  display: -webkit-box;
+  margin: 0.75rem 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.project-description[hidden],
+.project-author[hidden] {
+  display: none;
+}
+
+.project-repo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.project-repo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--tint-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.project-repo a:hover {
+  text-decoration: underline;
+}
+
+.project-repo svg {
+  flex: none;
+}
+
+.ref-chip {
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  color: var(--muted);
+  font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Without scripts the page can't read the link: no repository, no buttons
+   that need it; the footer's App Store badge and Safari's banner remain. */
+html:not(.js) .project-repo,
+html:not(.js) .actions {
+  display: none;
+}
+
+/* What to do: one primary capsule for this device, View Source below it. */
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.action[data-for],
+.qr-card[data-for] {
+  display: none;
+}
+
+.p-ios-safari .action[data-for~="ios-safari"],
+.p-ios-other .action[data-for~="ios-other"],
+.p-mac .action[data-for~="mac"],
+.p-mac .qr-card[data-for~="mac"],
+.p-other .qr-card[data-for~="other"] {
+  display: block;
+}
+
+.no-id .qr-card {
+  display: none !important;
+}
+
+.capsule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.7rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.capsule-primary {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.capsule:hover {
+  filter: brightness(1.06);
+}
+
+.capsule:focus-visible,
+.project-repo a:focus-visible {
+  outline: 2px solid var(--tint-text);
+  outline-offset: 3px;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+}
+
+.action-row .capsule {
+  flex: 1 1 12rem;
+  width: auto;
+}
+
+/* Apple's badge keeps its own clear space, a quarter of its height. */
+.action-row .store-badge {
+  margin: 12px auto;
+}
+
+.hint {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.hint a {
+  color: var(--tint-text);
+}
+
+/* The QR card. */
+
+.qr-card {
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--card);
+  text-align: center;
+}
+
+.qr {
+  width: 168px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.qr-card h2 {
+  margin: 1rem 0 0.3rem;
+  font-size: 17px;
+}
+
+.qr-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* A small footer: what PyPrompt is, and where to get it. */
+
+footer {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.get {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.brand b {
+  color: var(--fg);
+}
+
+.store-badge-footer {
+  margin: 12px 0;
+}
+
+/* A Mac has its own badge beside Open in PyPrompt. */
+.p-mac:not(.no-id) .store-badge-footer {
+  display: none;
+}
+
+footer nav a {
+  margin: 0 0.5rem;
 }

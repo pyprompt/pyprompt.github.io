@@ -26,7 +26,6 @@
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/shared/shared.css">
 <link rel="stylesheet" href="/open/open.css">
 <script>
   // Runs before the page paints, so the right options are there from the start.
@@ -72,6 +71,23 @@
       ? "https://github.com/" + repo + (ref ? "/tree/" + ref.split("/").map(encodeURIComponent).join("/") : "")
       : repo;
 
+    // What the header shows before, or instead of, the project's own metadata.
+    var name, address, raw = null;
+    if (isShort) {
+      name = repo.split("/")[1];
+      address = repo;
+      // The same commit the link names, so the page and the app show the same project.
+      raw = "https://raw.githubusercontent.com/" + repo.split("/").map(encodeURIComponent).join("/") +
+        "/" + (ref ? ref.split("/").map(encodeURIComponent).join("/") : "HEAD") + "/";
+    } else {
+      var url = new URL(repo);
+      var path = url.pathname.replace(/\/+$/, "");
+      name = path.split("/").pop() || "";
+      try { name = decodeURIComponent(name); } catch (e) {}
+      name = name.replace(/\.git$/i, "") || url.hostname;
+      address = url.host + path;
+    }
+
     var ua = navigator.userAgent;
     // iPadOS reports itself as a Mac; a Mac has no multi-touch screen.
     var isIOS = /iPhone|iPad|iPod/.test(ua) ||
@@ -92,6 +108,10 @@
     return {
       repo: repo,
       ref: ref,
+      name: name,
+      address: address,
+      // Where pyproject.toml and an image icon are read; null off GitHub.
+      raw: raw,
       source: source,
       platform: platform,
       // Shared on pyprompt.app, which serves the same page and association file.
@@ -102,141 +122,83 @@
 </script>
 </head>
 <body>
-<main class="shared">
-  <a class="brand" href="/">
-    <img src="/assets/icon.svg" alt="" width="30" height="31">
-    <span>PyPrompt</span>
-  </a>
+<main class="open-page">
+  <div class="open-layout">
+    <div class="open-column">
 
-  <div class="when-id">
-    <h1>A Python project, shared with you</h1>
-    <p class="project">
-      <code id="project-repo"></code><span id="project-ref-line" hidden> at
-      <code id="project-ref"></code></span>
-    </p>
-    <p class="tagline">Open it in PyPrompt to see its code and run it.
-      <a id="project-source" href="#">View the source</a>.</p>
-  </div>
-  <div class="when-no-id">
-    <h1>Shared projects</h1>
-    <p class="tagline">This link is missing its project. If someone sent it to
-    you, ask them to share it again.</p>
-  </div>
-
-  <!-- A picture of how a project looks, not the shared one: the page doesn't
-       fetch repositories. Built in CSS so it never falls behind the app. -->
-  <figure class="notebook">
-    <div class="nb" aria-hidden="true">
-      <div class="nb-card">
-        <ul class="pj-files">
-          <li class="pj-main"><span class="pj-icon py"></span>__main__.py<span class="nb-run"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg></span></li>
-          <li><span class="pj-icon py"></span>helpers.py</li>
-          <li><span class="pj-icon md"></span>README.md</li>
-        </ul>
-        <div class="nb-out"><span>Cloned. Running __main__.py…
-Hello from the project!</span></div>
-      </div>
-    </div>
-    <figcaption>How a project looks in PyPrompt.</figcaption>
-  </figure>
-
-  <section class="ways when-id" aria-label="Ways to open the project">
-
-    <!-- iPhone and iPad, in Safari -->
-    <div class="way" data-for="ios-safari">
-      <span class="way-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <div>
-        <h2>Try it now, no install</h2>
-        <p>Use the PyPrompt banner at the top of this page. The project opens
-        in an App Clip, a small part of the app that needs no download from the
-        App Store.</p>
-      </div>
-    </div>
-
-    <!-- iPhone and iPad, in another browser or inside another app -->
-    <div class="way" data-for="ios-other">
-      <span class="way-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      </span>
-      <div>
-        <h2>Try it without installing</h2>
-        <p>That works in Safari. Copy the link, then open it there.</p>
-        <p class="way-action">
-          <button class="button button-quiet" id="copy-link" type="button">Copy link</button>
-          <span id="copy-status" role="status"></span>
+      <!-- The project, in the order of the app's project page. Until its
+           pyproject.toml is read, and if it can't be, the tile shows the
+           initial and the title the repository's name. -->
+      <header class="project-header when-id">
+        <div class="tile tile-symbol" id="project-tile" aria-hidden="true">
+          <span id="project-tile-letter"></span>
+          <img id="project-tile-image" alt="" hidden referrerpolicy="no-referrer">
+        </div>
+        <h1 id="project-name">A Python project, shared with you</h1>
+        <p class="project-author" id="project-author" hidden></p>
+        <p class="project-description" id="project-description">Open it in
+        PyPrompt to see its code and run it.</p>
+        <p class="project-repo">
+          <a id="project-repo-link" href="#"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="project-repo"></span></a>
+          <span class="ref-chip" id="project-ref" hidden></span>
         </p>
-      </div>
+      </header>
+
+      <header class="project-header when-no-id">
+        <div class="tile tile-symbol" aria-hidden="true"></div>
+        <h1>Shared projects</h1>
+        <p class="project-description">This link is missing its project. If
+        someone sent it to you, ask them to share it again.</p>
+      </header>
+
+      <section class="actions when-id" aria-label="Open the project">
+        <!-- iPhone and iPad, in Safari: the App Clip card or banner at the top
+             runs it without an install; the button is for those who have the app. -->
+        <div class="action" data-for="ios-safari">
+          <a class="capsule capsule-primary" id="open-app-safari" href="#"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Open in PyPrompt</a>
+          <p class="hint">No PyPrompt yet? Tap Open in the banner at the top to try
+          it, with nothing to install.</p>
+        </div>
+
+        <!-- iPhone and iPad, in another browser or inside another app -->
+        <div class="action" data-for="ios-other">
+          <button class="capsule capsule-primary" id="copy-link" type="button">Copy link, open in Safari</button>
+          <p class="hint" id="copy-status" role="status">Safari runs it with nothing
+          to install. Have PyPrompt? <a id="open-app-other" href="#">Open it in the app</a>.</p>
+        </div>
+
+        <!-- Mac -->
+        <div class="action" data-for="mac">
+          <div class="action-row">
+            <a class="capsule capsule-primary" id="open-app-mac" href="#"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Open in PyPrompt</a>
+            <a class="store-badge" href="https://apps.apple.com/app/id6780550972"><img
+              src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
+          </div>
+          <p class="hint">If PyPrompt is on this Mac, it shows you the project
+          first and asks before anything runs.</p>
+        </div>
+      </section>
     </div>
 
-    <!-- Mac, with the app installed -->
-    <div class="way" data-for="mac">
-      <span class="way-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 5.5v13l11-6.5z" fill="currentColor"/></svg>
-      </span>
-      <div>
-        <h2>Open in PyPrompt</h2>
-        <p>If PyPrompt is on this Mac, it shows you the project first and asks
-        before anything runs.</p>
-        <p class="way-action">
-          <a class="button" id="open-app" href="#">Open in PyPrompt</a>
-        </p>
-      </div>
-    </div>
-
-    <!-- Mac and everything else: hand the link to a phone -->
-    <div class="way way-qr" data-for="mac other">
+    <!-- Mac and everything else: hand the link to a phone. -->
+    <aside class="qr-card when-id" data-for="mac other">
       <div class="qr" id="qr" role="img" aria-label="QR code for this project's link"></div>
-      <div>
-        <h2>Try it on your iPhone or iPad</h2>
-        <p>Point the camera at this code. The project opens straight away, with
-        nothing to install.</p>
-      </div>
-    </div>
-
-    <div class="way">
-      <span class="way-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <div>
-        <h2>Get PyPrompt</h2>
-        <p>Python for iPhone, iPad, Mac and Apple Vision Pro, with courses,
-        practice and projects of your own. Install it, then open the link again.</p>
-        <p class="way-action">
-          <!-- The same link opens the Mac App Store on a Mac, so Macs get that badge. -->
-          <a class="store-badge store-badge-ios" href="https://apps.apple.com/app/id6780550972"><img
-            src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-          <a class="store-badge store-badge-mac" href="https://apps.apple.com/app/id6780550972"><img
-            src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
-        </p>
-      </div>
-    </div>
-
-    <p class="installed installed-ios">Already have PyPrompt?
-      <a id="app-link" href="#">Open this project in the app</a>.</p>
-  </section>
-
-  <p class="project-note when-id">Nothing runs until you choose Run. A project's
-  code can read and change its own files and use the network.</p>
-
-  <section class="ways when-no-id" aria-label="Get PyPrompt">
-    <div class="way">
-      <span class="way-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <div>
-        <h2>Get PyPrompt</h2>
-        <p>Python for iPhone, iPad, Mac and Apple Vision Pro.</p>
-        <p class="way-action">
-          <a class="store-badge" href="https://apps.apple.com/app/id6780550972"><img
-            src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-        </p>
-      </div>
-    </div>
-  </section>
+      <h2>Scan to run on iPhone</h2>
+      <p>Point the camera at this code. The project opens straight away, with
+      nothing to install.</p>
+    </aside>
+  </div>
 
   <footer>
+    <div class="get">
+      <a class="brand" href="/">
+        <img src="/assets/icon.svg" alt="" width="26" height="27">
+        <span><b>PyPrompt</b> · Python on iPhone, iPad, Mac and Apple Vision Pro</span>
+      </a>
+      <!-- The same link opens the Mac App Store on a Mac, whose row has that badge. -->
+      <a class="store-badge store-badge-footer" href="https://apps.apple.com/app/id6780550972"><img
+        src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+    </div>
     <nav>
       <a href="/">Home</a>
       <a href="/support/">Support</a>
@@ -246,20 +208,24 @@ Hello from the project!</span></div>
   </footer>
 </main>
 
+<script src="/open/project.js"></script>
 <script>
   (function () {
     var project = PyPromptProject;
     if (!project.repo) return;
 
     // Text from the link goes in as text, never as markup.
-    document.getElementById("project-repo").textContent = project.repo;
+    document.getElementById("project-repo").textContent = project.address;
+    document.getElementById("project-repo-link").href = project.source;
     if (project.ref) {
       document.getElementById("project-ref").textContent = project.ref;
-      document.getElementById("project-ref-line").hidden = false;
+      document.getElementById("project-ref").hidden = false;
     }
-    document.getElementById("project-source").href = project.source;
-    document.getElementById("app-link").href = project.appLink;
-    document.getElementById("open-app").href = project.appLink;
+    ["open-app-safari", "open-app-other", "open-app-mac"].forEach(function (id) {
+      document.getElementById(id).href = project.appLink;
+    });
+
+    PyPromptHeader.show(project);
 
     if (project.platform === "ios-other") {
       var status = document.getElementById("copy-status");
@@ -286,7 +252,7 @@ Hello from the project!</span></div>
           qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
       };
       script.onerror = function () {
-        document.querySelector(".way-qr").hidden = true;
+        document.querySelector(".qr-card").hidden = true;
       };
       document.head.appendChild(script);
     }
