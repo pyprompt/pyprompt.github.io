@@ -110,7 +110,6 @@
       ref: ref,
       name: name,
       address: address,
-      isGitHub: isShort,
       // Where pyproject.toml and an image icon are read; null off GitHub.
       raw: raw,
       source: source,
@@ -156,7 +155,7 @@
         <!-- iPhone and iPad, in Safari: the App Clip card or banner at the top
              runs it without an install; the button is for those who have the app. -->
         <div class="action" data-for="ios-safari">
-          <a class="capsule capsule-primary" id="open-app-safari" href="#"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Open in PyPrompt</a>
+          <a class="capsule capsule-primary" id="open-app-safari" href="#"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Open in PyPrompt</a>
           <p class="hint">No PyPrompt yet? Tap Open in the banner at the top to try
           it, with nothing to install.</p>
         </div>
@@ -171,15 +170,13 @@
         <!-- Mac -->
         <div class="action" data-for="mac">
           <div class="action-row">
-            <a class="capsule capsule-primary" id="open-app-mac" href="#"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Open in PyPrompt</a>
+            <a class="capsule capsule-primary" id="open-app-mac" href="#"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>Open in PyPrompt</a>
             <a class="store-badge" href="https://apps.apple.com/app/id6780550972"><img
               src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
           </div>
           <p class="hint">If PyPrompt is on this Mac, it shows you the project
           first and asks before anything runs.</p>
         </div>
-
-        <a class="capsule capsule-secondary" id="project-source" href="#"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="project-source-label">View source</span></a>
       </section>
     </div>
 
@@ -224,9 +221,6 @@
       document.getElementById("project-ref").textContent = project.ref;
       document.getElementById("project-ref").hidden = false;
     }
-    document.getElementById("project-source").href = project.source;
-    document.getElementById("project-source-label").textContent =
-      project.isGitHub ? "View source on GitHub" : "View source";
     ["open-app-safari", "open-app-other", "open-app-mac"].forEach(function (id) {
       document.getElementById(id).href = project.appLink;
     });

@@ -254,11 +254,6 @@ html:not(.js) .actions {
   color: var(--on-tint);
 }
 
-.capsule-secondary {
-  background: color-mix(in srgb, var(--tint) 14%, transparent);
-  color: var(--tint-text);
-}
-
 .capsule:hover {
   filter: brightness(1.06);
 }
