@@ -299,14 +299,6 @@ html:not(.js) .actions {
   color: var(--tint-text);
 }
 
-.trust {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
-  text-align: center;
-}
-
 /* The QR card. */
 
 .qr-card {
