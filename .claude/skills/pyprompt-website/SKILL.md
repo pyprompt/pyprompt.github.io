@@ -66,6 +66,11 @@ it borrows only `shared/qrcode.js`.
 
 - Never rewrite its address. The App Clip is handed the page's URL and reads
   `repo` and `ref` from it.
+- `/qr?repo=…` serves this same page, by a 200 rewrite in `_redirects` that only
+  Cloudflare Pages (pyprompt.app) reads. QR codes use it: `/open` is a registered
+  App Clip experience, so scanning it is a physical invocation, which the clip's
+  size rules out; `/qr` isn't, so the Camera opens Safari, which shows the card.
+  Never make `/qr` redirect, and never register an experience for it.
 - `repo` and `ref` come from strangers: validate them the way the app does (the
   rules are in the page's head script), show anything invalid as the
   missing-project state, and insert them with `textContent` only.

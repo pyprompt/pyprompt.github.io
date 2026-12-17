@@ -1,0 +1,6 @@
+# Cloudflare Pages (pyprompt.app) reads this file; GitHub Pages never publishes it.
+# /qr serves the /open page with no redirect, so Safari shows the App Clip card for a
+# scanned QR code. /open is a registered App Clip experience, so a QR code of /open
+# is a physical invocation, which the clip's size rules out (pyprompt/PyPrompt#549).
+/qr /open/ 200
+/qr/ /open/ 200
