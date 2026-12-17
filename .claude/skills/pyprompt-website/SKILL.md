@@ -14,9 +14,11 @@ compliance problem rather than a typo.
 
 ```
 index.html        landing page
+home.css          the landing page's own stylesheet; it doesn't load style.css
+assets/home/      the landing page's stills (and clips)
 support/index.html    → https://pyprompt.github.io/support/
 privacy/index.html    → https://pyprompt.github.io/privacy/
-style.css         shared by all three
+style.css         shared by support, privacy and open
 ```
 
 Plain static HTML, no build step, no dependencies. Directory-style paths keep the
@@ -31,6 +33,31 @@ layout is invisible from the source:
   --window-size=800,1400 --screenshot=/tmp/preview.png \
   "file:///home/user/pyprompt.github.io/privacy/index.html"
 ```
+
+## The landing page
+
+`index.html` with `home.css`: a dark hero, six feature sections each with a
+picture of the Mac app, four cards, the devices and the badges. Its copy comes
+from the app repo's `AppStoreMetadata/macOS.md`, and it states the price only as
+that file does.
+
+- Pictures are raw captures from the app repo (`AppStoreScreenshots/design/*/captures`,
+  never the composed store shots with headlines), re-encoded as JPEG under
+  150 KB each. A capture is the whole window, so the page adds only corners, a
+  rim and a shadow. Look at each one for names, accounts and repositories before
+  adding it: this repo is public.
+- A `figure.shot` holds a still. Give it `data-video="/assets/home/<clip>.mp4?v=…"`
+  and the script at the end of the page turns the still into that clip's poster:
+  silent, looping, playing only while in view, and behind a Play button under
+  reduced motion. Clips are H.264 without audio, 1440 px wide, about 1 MB.
+- Bump the `?v=` of `home.css` or a picture when it changes: both domains cache
+  them for four hours.
+- The devices under "Everywhere" are separate pictures placed in CSS, every size
+  in `cqw`. The iPhone and iPad frames are the store screenshots' (the app
+  repo's `AppStoreScreenshots/design/2.5.0/build.py`).
+- No `/opt/pw-browsers` on a Mac: serve the repo root with
+  `python3 -m http.server` (the page uses `/assets/…` paths) and render it with
+  WebKit, as the app repo's `Scripts/render_screenshot.swift` does.
 
 ## The shared-notebook page
 
