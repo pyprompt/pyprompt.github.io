@@ -20,6 +20,14 @@
           {
             "/": "/open/",
             "comment": "Open a GitHub repository with trailing slash"
+          },
+          {
+            "/": "/qr",
+            "comment": "A QR code of a GitHub repository"
+          },
+          {
+            "/": "/qr/",
+            "comment": "A QR code of a GitHub repository with trailing slash"
           }
         ]
       }
