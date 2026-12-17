@@ -19,13 +19,11 @@
 <meta name="theme-color" content="#2b2b2d">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/home.css?v=1">
+<link rel="stylesheet" href="/home.css?v=2">
 </head>
 <body>
 
-<!-- Each figure.shot holds a still. One with data-video="/assets/home/<clip>.mp4?v=…"
-     becomes a silent loop that plays while it is in view (the script at the end);
-     the still stays as its poster, and is all there is without scripts. -->
+<!-- The pictures are the App Store screenshots, re-encoded smaller. -->
 
 <header class="hero">
   <nav class="top" aria-label="Site">
@@ -50,8 +48,8 @@
 
   <figure class="shot hero-shot" data-clip="hero">
     <div class="window">
-      <img src="/assets/home/hero.jpg?v=1" width="1520" height="995" fetchpriority="high"
-        alt="A PyPrompt window on a Mac: Python code for a solar system on the left, and the planets orbiting in 3D beside it.">
+      <img src="/assets/home/mac-3d.jpg?v=1" width="1440" height="900" fetchpriority="high"
+        alt="Build 3D scenes with Python: a PyPrompt window on a Mac with the code for a solar system, and its planets in 3D beside it.">
     </div>
   </figure>
 </header>
@@ -73,8 +71,8 @@
     </div>
     <figure class="shot reveal" data-clip="assistant">
       <div class="window">
-        <img src="/assets/home/assistant.jpg?v=1" width="1440" height="943" loading="lazy" decoding="async"
-          alt="The assistant beside a project's code, asked to add a Shuffle button. It lists what it read, then asks before running code.">
+        <img src="/assets/home/mac-ai.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Edit your Python project with AI: the assistant beside a project's code, asked to add a Shuffle button. It lists what it read, then asks before running code.">
       </div>
       <figcaption>The assistant asks before it runs anything.</figcaption>
     </figure>
@@ -135,8 +133,8 @@
     </div>
     <figure class="shot reveal" data-clip="git">
       <div class="window">
-        <img src="/assets/home/git.jpg?v=1" width="1440" height="943" loading="lazy" decoding="async"
-          alt="A project's History tab: the lines removed and added in a file, with a commit message being typed below.">
+        <img src="/assets/home/mac-git.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Review every change and commit with Git: the lines removed and added in a file, with a commit message below.">
       </div>
       <figcaption>What changed, line by line, before you commit it.</figcaption>
     </figure>
@@ -155,13 +153,11 @@
       </ul>
     </div>
     <figure class="shot reveal" data-clip="scenes">
-      <div class="window pair">
-        <img src="/assets/home/interface.jpg?v=1" width="1440" height="943" loading="lazy" decoding="async"
-          alt="A color mixer written in Python: a swatch and three sliders, live beside its code.">
-        <img src="/assets/home/hero.jpg?v=1" width="1520" height="995" loading="lazy" decoding="async"
-          alt="A solar system in 3D beside the Python code that moves its planets.">
+      <div class="window">
+        <img src="/assets/home/mac-ui.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Build interactive UIs with a live preview: a color mixer written in Python, a swatch and three sliders live beside its code.">
       </div>
-      <figcaption>A color mixer with live sliders, and a solar system that moves every frame.</figcaption>
+      <figcaption>A color mixer with live sliders, beside its code.</figcaption>
     </figure>
   </section>
 
@@ -180,8 +176,8 @@
     </div>
     <figure class="shot reveal" data-clip="learn">
       <div class="window">
-        <img src="/assets/home/learn.jpg?v=1" width="1440" height="908" loading="lazy" decoding="async"
-          alt="The first lesson of Python Basics, with its chapters beside it and a green All checks passed under the code.">
+        <img src="/assets/home/mac-learn.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Learn Python. Checks tell you it works: the first lesson of Python Basics, with its chapters beside it and a green All checks passed under the code.">
       </div>
       <figcaption>The first of 74 lessons, checked.</figcaption>
     </figure>
@@ -219,21 +215,12 @@
       on Apple Watch.</p>
     </div>
     <div class="family reveal">
-      <div class="stage">
-        <div class="on vision"><img src="/assets/home/vision.jpg?v=1" width="1100" height="573" loading="lazy" decoding="async"
-          alt="PyPrompt on Apple Vision Pro: a Python lesson in a window in a living room."></div>
-        <div class="on mac"><img src="/assets/home/interface.jpg?v=1" width="1440" height="943" loading="lazy" decoding="async"
-          alt="PyPrompt on a Mac, with a color mixer running beside its code."></div>
-        <div class="on device ipad"><img src="/assets/home/ipad.jpg?v=1" width="1000" height="689" loading="lazy" decoding="async"
-          alt="The same color mixer on iPad."></div>
-        <div class="on device iphone"><img src="/assets/home/iphone.jpg?v=1" width="440" height="956" loading="lazy" decoding="async"
-          alt="The same color mixer on iPhone."></div>
-        <div class="on device watch"><img src="/assets/home/watch.jpg?v=1" width="300" height="358" loading="lazy" decoding="async"
-          alt="A project running on Apple Watch: 6 of 8 glasses of water."></div>
-      </div>
-      <ul class="family-names" aria-hidden="true">
-        <li>Mac</li><li>iPad</li><li>iPhone</li><li>Apple Watch</li><li>Apple Vision Pro</li>
-      </ul>
+      <figure class="on ipad"><img src="/assets/home/ipad-ui.jpg?v=1" width="1200" height="900" loading="lazy" decoding="async"
+        alt="Build interactive UIs with a live preview: the color mixer on iPad."><figcaption>iPad</figcaption></figure>
+      <figure class="on iphone"><img src="/assets/home/iphone-ui.jpg?v=1" width="600" height="1298" loading="lazy" decoding="async"
+        alt="The same color mixer on iPhone."><figcaption>iPhone</figcaption></figure>
+      <figure class="on vision"><img src="/assets/home/vision-learn.jpg?v=1" width="1440" height="810" loading="lazy" decoding="async"
+        alt="Learn Python in your space: a Python lesson in a window on Apple Vision Pro."><figcaption>Apple Vision Pro</figcaption></figure>
     </div>
   </section>
 
@@ -245,7 +232,8 @@
   <p>PyPrompt is free to download, with every lesson and exercise, Python files
   with the Playground and up to three notebooks. PyPrompt Pro, a monthly
   subscription, adds creating and cloning projects, committing and pushing with
-  Git, the assistant outside lessons and unlimited notebooks. Try it free for
+  Git, building projects as Mac apps, the assistant outside lessons and
+  unlimited notebooks. Try it free for
   2 weeks.</p>
   <p class="get">
     <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
@@ -284,55 +272,6 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     reveals.forEach(function (el) { seen.observe(el); });
   }
-
-  // Clips: a figure's still becomes its video's poster. Nothing is fetched until
-  // the figure is near the view; with reduced motion, not until Play is pressed.
-  var clips = document.querySelectorAll(".shot[data-video]");
-  if (!clips.length) return;
-
-  function videoFor(shot) {
-    var still = shot.querySelector("img");
-    var video = document.createElement("video");
-    video.muted = true; video.loop = true; video.playsInline = true;
-    video.setAttribute("muted", ""); video.setAttribute("playsinline", "");
-    video.preload = "none";
-    video.poster = still.currentSrc || still.src;
-    video.width = still.width; video.height = still.height;
-    video.setAttribute("aria-label", still.alt);
-    video.src = shot.getAttribute("data-video");
-    still.replaceWith(video);
-    return video;
-  }
-
-  if (calm || !watch) {
-    clips.forEach(function (shot) {
-      var button = document.createElement("button");
-      button.type = "button"; button.className = "play"; button.textContent = "Play";
-      button.addEventListener("click", function () {
-        var video = videoFor(shot);
-        video.controls = true; video.loop = false;
-        button.remove();
-        video.play().catch(function () {});
-      });
-      shot.querySelector(".window").appendChild(button);
-    });
-    return;
-  }
-
-  var inView = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      var shot = entry.target;
-      if (entry.isIntersecting) {
-        var video = shot.querySelector("video") || videoFor(shot);
-        // Low Power Mode refuses to play: the poster stays.
-        video.play().catch(function () {});
-      } else {
-        var playing = shot.querySelector("video");
-        if (playing) playing.pause();
-      }
-    });
-  }, { threshold: 0.35 });
-  clips.forEach(function (shot) { inView.observe(shot); });
 })();
 </script>
 </body>
