@@ -430,7 +430,7 @@ h2 {
 .family {
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
   display: grid;
-  grid-template-columns: 1.333fr 0.462fr 1.778fr;
+  grid-template-columns: 0.75fr 0.462fr 1.778fr;
   gap: clamp(0.75rem, 2vw, 1.5rem);
   align-items: start;
 }
@@ -533,7 +533,7 @@ h2 {
 
 @media (max-width: 720px) {
   .family {
-    grid-template-columns: 1.333fr 0.462fr;
+    grid-template-columns: 0.75fr 0.462fr;
   }
 
   .vision {
