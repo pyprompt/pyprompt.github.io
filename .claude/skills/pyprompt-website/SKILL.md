@@ -36,7 +36,7 @@ layout is invisible from the source:
 
 ## The landing page
 
-`index.html` with `home.css`: a dark hero, six feature sections each with a
+`index.html` with `home.css`: a dark hero, five feature sections each with a
 picture of the Mac app, four cards, the devices and the badges. Its copy comes
 from the app repo's `AppStoreMetadata/macOS.md`, and it states the price only as
 that file does.
