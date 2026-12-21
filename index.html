@@ -7,77 +7,250 @@
   // GitHub Pages serves these same files on pyprompt.github.io: send its old links on to pyprompt.app.
   var PyPromptMoved = location.host === "pyprompt.github.io";
   if (PyPromptMoved) location.replace("https://pyprompt.app" + location.pathname + location.search + location.hash);
+  // home.css hides what the script below fades in only when scripts run.
+  document.documentElement.className = "js";
 </script>
-<title>PyPrompt</title>
-<meta name="description" content="Learn Python by writing it. Python 3.15 for iPhone, iPad, Mac and Apple Vision Pro, with courses that check your code, exercises to practice, and a notebook for your own ideas.">
-<link rel="stylesheet" href="style.css">
+<title>PyPrompt: learn Python, then build with it</title>
+<meta name="description" content="Learn Python by writing it, then build with it. PyPrompt brings Python 3.15 to your Mac with an AI coding assistant, a live Playground, courses that check your code and notebooks for your own ideas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PyPrompt: learn Python, then build with it">
+<meta property="og:description" content="Python 3.15 on your Mac, with an AI coding assistant, a live Playground and courses that check your code. Nothing to install or configure.">
+<meta property="og:image" content="https://pyprompt.app/assets/share-preview.png">
+<meta name="theme-color" content="#2b2b2d">
+<link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/home.css?v=4">
 </head>
 <body>
-<main>
-  <h1>PyPrompt</h1>
-  <p class="tagline">Learn Python by writing it.</p>
 
-  <p>
-    PyPrompt brings Python 3.15 to iPhone, iPad, Mac and Apple Vision Pro, with
-    courses that check your code, exercises to practice, and a notebook for your
-    own ideas. Python is built in, so there is nothing to install or configure.
-  </p>
+<!-- The pictures are the App Store screenshots, re-encoded smaller. -->
 
-  <p>
-    <a class="store-badge" href="https://apps.apple.com/app/id6780550972"><img
-      src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-  </p>
+<header class="hero">
+  <nav class="top" aria-label="Site">
+    <a class="brand" href="/"><img src="/assets/app-icon.svg" alt="" width="30" height="30">PyPrompt</a>
+    <span class="top-links">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </span>
+  </nav>
 
-  <div class="features">
-    <section>
-      <h2>Learn step by step</h2>
-      <p>Python Basics takes you from your first line of code to a task tracker
-      in 74 short lessons. Checks tell you the moment your code works, and your
-      progress is saved.</p>
-    </section>
-
-    <section>
-      <h2>Practice by difficulty</h2>
-      <p>Over a hundred exercises, from easy to hard, each with a function ready
-      for your solution and checks that tell you when it's right.</p>
-    </section>
-
-    <section>
-      <h2>An assistant in your notebook</h2>
-      <p>Ask it to explain an error, draft a function or tidy up your code. You
-      review every change, and nothing runs until you allow it. Use Apple
-      Intelligence, or your own Claude or OpenAI API key.</p>
-    </section>
-
-    <section>
-      <h2>Hints as you type</h2>
-      <p>Pyright checks your code while you write: likely mistakes are
-      underlined before you run, and suggestions help you finish names.</p>
-    </section>
-
-    <section>
-      <h2>Make something useful</h2>
-      <p>Fetch data from the web, draw with Apple Pencil, play sounds, build
-      small apps with buttons, sliders and forms, or run Python from
-      Shortcuts.</p>
-    </section>
-
-    <section>
-      <h2>Pick up where you left off</h2>
-      <p>iCloud keeps your notebooks and progress on all your devices, and a
-      notebook's timeline lets you restore an earlier version.</p>
-    </section>
+  <div class="hero-copy">
+    <h1>Python on your Mac. <span>Learn it, then build with it.</span></h1>
+    <p class="lede">Python 3.15 with an AI coding assistant, a live Playground, courses
+    that check your code and notebooks for your own ideas. Python is built in, so
+    there's nothing to install or configure.</p>
+    <p class="get">
+      <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
+        src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
+      <span class="get-note">Free to download</span>
+    </p>
   </div>
 
-  <h2>Links</h2>
-  <ul>
-    <li><a href="support/">Support</a></li>
-    <li><a href="privacy/">Privacy Policy</a></li>
-  </ul>
+  <figure class="shot hero-shot" data-clip="hero">
+    <div class="window">
+      <img src="/assets/home/mac-3d.jpg?v=2" width="1440" height="900" fetchpriority="high"
+        alt="Build 3D scenes with Python: a PyPrompt window on a Mac with the code for a solar system, completions open under the cursor, and its planets in 3D beside it.">
+    </div>
+  </figure>
+</header>
 
-  <footer>
-    <p>© 2026 Tibor Felföldy</p>
-  </footer>
+<main>
+
+  <section class="feature" id="assistant">
+    <div class="copy reveal">
+      <p class="eyebrow">Just ask</p>
+      <h2>Describe it. The assistant builds it.</h2>
+      <p>Ask for a 3D model, a game or an interactive tool, and the assistant builds
+      it in your notebook, file or project. It also explains errors, drafts functions
+      and tidies up code.</p>
+      <ul class="points">
+        <li>You stay in control: review what it changes and decide what runs.</li>
+        <li>Type <kbd>/</kbd> to pick one of its skills.</li>
+        <li>Use Apple Intelligence, your own Claude or OpenAI API key, or your ChatGPT account.</li>
+      </ul>
+    </div>
+    <figure class="shot reveal" data-clip="assistant">
+      <div class="window">
+        <img src="/assets/home/mac-ai.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Edit your Python project with AI: the assistant beside a project's code, asked to add a Shuffle button. It lists what it read, then asks before running code.">
+      </div>
+      <figcaption>The assistant asks before it runs anything.</figcaption>
+    </figure>
+  </section>
+
+  <section class="feature" id="debug">
+    <div class="copy reveal">
+      <p class="eyebrow">Run and debug</p>
+      <h2>See every line's result. Stop on any line.</h2>
+      <p>Write <code>.py</code> files and see each line's result beside your code as
+      you edit. Click a line number to set a breakpoint, and Run stops there, ready to
+      Continue, Step Over, Step Into or Step Out.</p>
+      <ul class="points">
+        <li>Likely mistakes are underlined before you run, powered by Pyright.</li>
+        <li>A function's parameters appear as you call it, with its documentation.</li>
+        <li><code>breakpoint()</code> pauses a run too.</li>
+      </ul>
+    </div>
+    <figure class="shot reveal" data-clip="debug">
+      <div class="window">
+        <img src="/assets/home/hints.jpg?v=1" width="1360" height="770" loading="lazy" decoding="async"
+          alt="A notebook with a warning under an assert statement: the expression always evaluates to true.">
+      </div>
+      <figcaption>A likely mistake, underlined before the code runs.</figcaption>
+    </figure>
+  </section>
+
+  <section class="feature" id="git">
+    <div class="copy reveal">
+      <p class="eyebrow">Projects with Git</p>
+      <h2>When an idea outgrows one file.</h2>
+      <p>Make it a project. Start from a template and grow an app or a package across
+      as many files as you need, the same way Python developers work everywhere.</p>
+      <ul class="points">
+        <li>Commit as you go, and see exactly what changed.</li>
+        <li>Branch, push and pull, and publish to GitHub.</li>
+        <li>Clone any repository, and add pure-Python packages from PyPI.</li>
+      </ul>
+    </div>
+    <figure class="shot reveal" data-clip="git">
+      <div class="window">
+        <img src="/assets/home/mac-git.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Review every change and commit with Git: the lines removed and added in a file, with a commit message below.">
+      </div>
+      <figcaption>What changed, line by line, before you commit it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="feature" id="scenes">
+    <div class="copy reveal">
+      <p class="eyebrow">3D and interfaces</p>
+      <h2>Scenes, sliders and shaders in a few lines.</h2>
+      <p>Make 3D scenes with entities, components and systems that move them every
+      frame. Build interfaces with buttons, sliders and forms, and watch them work
+      beside your code.</p>
+      <ul class="points">
+        <li>Look around a scene with gestures.</li>
+        <li>Write Metal shaders, highlighted like your Python.</li>
+      </ul>
+    </div>
+    <figure class="shot reveal" data-clip="scenes">
+      <div class="window">
+        <img src="/assets/home/mac-ui.jpg?v=2" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Build interactive UIs with a live preview: a color mixer project written in Python, its files, a swatch and three sliders live beside its code.">
+      </div>
+      <figcaption>A color mixer with live sliders, beside its code.</figcaption>
+    </figure>
+  </section>
+
+  <section class="feature" id="learn">
+    <div class="copy reveal">
+      <p class="eyebrow">Learn Python</p>
+      <h2>Learn by writing it. Every lesson is free.</h2>
+      <p>Python Basics takes you from your first line of code to a task tracker in 74
+      short lessons. Each one guides you through changing working code, and checks
+      tell you the moment yours works.</p>
+      <ul class="points">
+        <li>Over a hundred exercises, from easy to hard.</li>
+        <li>Already know Python? Take a practical tour of what's new in Python 3.15.</li>
+        <li>In a lesson, the assistant gives hints instead of answers.</li>
+      </ul>
+    </div>
+    <figure class="shot reveal" data-clip="learn">
+      <div class="window">
+        <img src="/assets/home/mac-learn.jpg?v=2" width="1440" height="900" loading="lazy" decoding="async"
+          alt="Learn Python. Learn by doing: the first lesson of Python Basics, with its chapters beside it and a green All checks passed under the code.">
+      </div>
+      <figcaption>The first of 74 lessons, checked.</figcaption>
+    </figure>
+  </section>
+
+  <section class="more" aria-label="More">
+    <div class="card reveal">
+      <h3>Hints as you type</h3>
+      <p>PyPrompt checks your code while you write. Suggestions help you finish
+      names, each with its documentation.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Keep the why with the code</h3>
+      <p>Add Markdown notes between Python cards, with Mermaid diagrams drawn right
+      in them. A notebook's timeline restores an earlier version.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Make something useful</h3>
+      <p>Fetch data from the web, play sounds, or run Python from Shortcuts. Your
+      code runs on your Mac.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Pick up where you left off</h3>
+      <p>Each notebook and file opens in a window of its own, with its own
+      variables. Share a notebook with a link for someone else to run.</p>
+    </div>
+  </section>
+
+  <section class="everywhere" id="everywhere">
+    <div class="copy reveal">
+      <p class="eyebrow">Everywhere</p>
+      <h2>One app, every Apple device.</h2>
+      <p>iCloud keeps your notebooks, files and progress on all your devices.
+      PyPrompt is on iPhone, iPad and Apple Vision Pro too, and your projects run
+      on Apple Watch.</p>
+    </div>
+    <div class="family reveal">
+      <figure class="on ipad"><img src="/assets/home/ipad-ui.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async"
+        alt="Build interactive UIs with a live preview: the color mixer on iPad."><figcaption>iPad</figcaption></figure>
+      <figure class="on iphone"><img src="/assets/home/iphone-ui.jpg?v=1" width="600" height="1298" loading="lazy" decoding="async"
+        alt="The same color mixer on iPhone."><figcaption>iPhone</figcaption></figure>
+      <figure class="on vision"><img src="/assets/home/vision-scene.jpg?v=1" width="1440" height="810" loading="lazy" decoding="async"
+        alt="Step inside your scene: the Solar System project's code in a window on Apple Vision Pro, its Sun and planets around you."><figcaption>Apple Vision Pro</figcaption></figure>
+    </div>
+  </section>
+
 </main>
+
+<section class="cta" id="download">
+  <img class="cta-icon" src="/assets/app-icon.svg" alt="" width="76" height="76">
+  <h2>Free to learn.</h2>
+  <p>Every lesson, exercise and the Playground are free. PyPrompt Pro adds
+  projects, Git, Mac apps, the assistant and unlimited notebooks, with a free
+  trial.</p>
+  <p class="get">
+    <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
+      src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
+  </p>
+  <p class="also">Also on iPhone, iPad and Apple Vision Pro</p>
+  <p class="get">
+    <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
+      src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+  </p>
+</section>
+
+<footer class="foot">
+  <nav aria-label="Links">
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy Policy</a>
+  </nav>
+  <p>© 2026 Tibor Felföldy</p>
+</footer>
+
+<script>
+(function () {
+  if (PyPromptMoved) return;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var watch = "IntersectionObserver" in window;
+
+  // Sections fade in as they are reached.
+  var reveals = document.querySelectorAll(".reveal");
+  if (calm || !watch) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (el) { seen.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
