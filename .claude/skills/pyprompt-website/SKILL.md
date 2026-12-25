@@ -23,7 +23,7 @@ style.css         shared by support, privacy and open
 
 Plain static HTML, no build step, no dependencies. Directory-style paths keep the
 App Store URLs clean. Default branch is `main`; GitHub Pages serves it from the
-root. Contact address throughout is `support.pyprompt@icloud.com`.
+root. Contact address throughout is `support@pyprompt.app`.
 
 Preview a page before publishing — these are read by strangers, and a broken
 layout is invisible from the source:
