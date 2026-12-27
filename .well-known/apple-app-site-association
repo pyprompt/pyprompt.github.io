@@ -28,6 +28,14 @@
           {
             "/": "/qr/",
             "comment": "A QR code of a GitHub repository with trailing slash"
+          },
+          {
+            "/": "/tv",
+            "comment": "The QR code on an Apple TV"
+          },
+          {
+            "/": "/tv/",
+            "comment": "The QR code on an Apple TV with trailing slash"
           }
         ]
       }

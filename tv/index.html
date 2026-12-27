@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect your Apple TV — PyPrompt</title>
+<meta name="description" content="Get PyPrompt on your iPhone, then scan the code on your TV again.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<!-- PyPrompt on Apple TV shows a QR code of /tv#<code>. With PyPrompt on the iPhone it
+     opens the app instead of this page. What's after the # connects to that TV: it stays
+     in the browser, and this page doesn't send it anywhere. -->
+<body>
+<main>
+  <img src="/assets/app-icon.svg" alt="" width="72" height="72">
+  <h1>Connect your Apple TV</h1>
+  <p class="tagline">Your PyPrompt projects, on the big screen.</p>
+
+  <p>Get PyPrompt on this iPhone or iPad. Then scan the code on your TV again.</p>
+  <a class="store-badge" href="https://apps.apple.com/app/id6780550972"><img
+    src="/assets/badge-app-store.svg" alt="Download on the App Store" height="48"></a>
+
+  <p id="open" hidden>Already have it? <a id="open-app" href="#">Open PyPrompt</a></p>
+
+  <footer>
+    <nav>
+      <a href="/">PyPrompt</a>
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </footer>
+</main>
+<script>
+  if (/^#[0-9A-F]{8}\.[A-Za-z0-9_-]{22}$/.test(location.hash)) {
+    document.getElementById("open-app").href = "pyprompt://tv" + location.hash;
+    document.getElementById("open").hidden = false;
+  }
+</script>
+</body>
+</html>
