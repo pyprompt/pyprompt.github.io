@@ -7,15 +7,16 @@
    and without scripts, it is the site's accent. */
 
 :root {
-  --tint-light: #0a63c9;
-  --tint-dark: #6fa8ff;
+  --tint-light: #0861e0;
+  --tint-dark: #ffd43b;
   --tint-text-light: var(--tint-light);
   --tint-text-dark: var(--tint-dark);
   --on-tint-light: #ffffff;
-  --on-tint-dark: #0d1f38;
+  --on-tint-dark: #1d1d1f;
   --tint: var(--tint-light);
   --tint-text: var(--tint-text-light);
   --on-tint: var(--on-tint-light);
+  /* project.js picks tints that read on exactly these two backgrounds. */
   --bg: #ffffff;
   --card: #f2f2f7;
 }
@@ -30,13 +31,8 @@
   }
 }
 
-body {
-  padding: 2.5rem 1.25rem 2rem;
-  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-}
-
 .open-page {
-  max-width: 460px;
+  max-width: calc(460px + 2 * var(--gutter));
 }
 
 .open-layout {
@@ -53,17 +49,13 @@ body {
 /* Desktops get the QR card beside the column. */
 @media (min-width: 52rem) {
   .open-page {
-    max-width: 800px;
+    max-width: calc(800px + 2 * var(--gutter));
   }
 
   .p-mac .open-layout,
   .p-other .open-layout {
     grid-template-columns: minmax(0, 460px) 260px;
     align-items: start;
-  }
-
-  body {
-    padding-top: 5rem;
   }
 }
 
@@ -329,14 +321,10 @@ html:not(.js) .actions {
   line-height: 1.45;
 }
 
-/* A small footer: what PyPrompt is, and where to get it. */
-
-footer {
-  margin-top: 3rem;
-  text-align: center;
-}
+/* Last on the page: what PyPrompt is, and where to get it. */
 
 .get {
+  margin-top: 3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -364,8 +352,4 @@ footer {
 /* A Mac has its own badge beside Open in PyPrompt. */
 .p-mac:not(.no-id) .store-badge-footer {
   display: none;
-}
-
-footer nav a {
-  margin: 0 0.5rem;
 }

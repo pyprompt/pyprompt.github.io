@@ -7,27 +7,47 @@
   // GitHub Pages serves these same files on pyprompt.github.io: send its old links on to pyprompt.app.
   var PyPromptMoved = location.host === "pyprompt.github.io";
   if (PyPromptMoved) location.replace("https://pyprompt.app" + location.pathname + location.search + location.hash);
-  // home.css hides what the script below fades in only when scripts run.
-  document.documentElement.className = "js";
 </script>
-<title>PyPrompt: learn Python, then build with it</title>
-<meta name="description" content="Learn Python by writing it, then build with it. PyPrompt brings Python 3.15 to your Mac with an AI coding assistant, a live Playground, courses that check your code and notebooks for your own ideas.">
+<title>PyPrompt: learn Python, build real apps</title>
+<meta name="description" content="Write Python on iPhone, iPad, Mac and Apple Vision Pro. Learn it with free lessons, describe an idea for AI to build, and turn a project into a native app, right from your iPhone.">
+<link rel="canonical" href="https://pyprompt.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PyPrompt: learn Python, then build with it">
-<meta property="og:description" content="Python 3.15 on your Mac, with an AI coding assistant, a live Playground and courses that check your code. Nothing to install or configure.">
-<meta property="og:image" content="https://pyprompt.app/assets/share-preview.png">
+<meta property="og:site_name" content="PyPrompt">
+<meta property="og:url" content="https://pyprompt.app/">
+<meta property="og:title" content="PyPrompt: learn Python, build real apps">
+<meta property="og:description" content="Write Python on iPhone, iPad, Mac and Apple Vision Pro. Learn it with free lessons, then turn a project into a native app, right from your iPhone.">
+<meta property="og:image" content="https://pyprompt.app/assets/share-preview.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Learn Python. Build real apps. PyPrompt on a Mac and an iPhone, with a solar system made in Python.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2b2d">
-<link rel="icon" href="/assets/app-icon.png" type="image/png">
+<link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/home.css?v=4">
+<link rel="stylesheet" href="/home.css?v=7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PyPrompt",
+  "description": "Learn Python and build real apps on iPhone, iPad, Mac and Apple Vision Pro.",
+  "url": "https://pyprompt.app/",
+  "image": "https://pyprompt.app/assets/app-icon.png",
+  "downloadUrl": "https://apps.apple.com/app/id6780550972",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "iOS, iPadOS, macOS, visionOS",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Tibor Felföldy" }
+}
+</script>
 </head>
 <body>
 
-<!-- The pictures are the App Store screenshots, re-encoded smaller. -->
+<!-- The pictures are the app's own captures; home.css draws the devices around their screens. -->
 
 <header class="hero">
   <nav class="top" aria-label="Site">
-    <a class="brand" href="/"><img src="/assets/app-icon.png" alt="" width="30" height="30">PyPrompt</a>
+    <a class="brand" href="/"><img src="/assets/app-icon.svg" alt="" width="30" height="30">PyPrompt</a>
     <span class="top-links">
       <a href="/support/">Support</a>
       <a href="/privacy/">Privacy</a>
@@ -35,192 +55,171 @@
   </nav>
 
   <div class="hero-copy">
-    <h1>Python on your Mac. <span>Learn it, then build with it.</span></h1>
-    <p class="lede">Python 3.15 with an AI coding assistant, a live Playground, courses
-    that check your code and notebooks for your own ideas. Python is built in, so
-    there's nothing to install or configure.</p>
+    <h1>Learn Python. <span>Build real apps.</span></h1>
+    <p class="lede">Write Python on your iPhone, iPad, Mac or Apple Vision Pro. Start with
+    free lessons, and turn your own project into a native app, right from your iPhone.</p>
     <p class="get">
       <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
-        src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
+        src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
       <span class="get-note">Free to download</span>
     </p>
   </div>
 
-  <figure class="shot hero-shot" data-clip="hero">
-    <div class="window">
-      <img src="/assets/home/mac-3d.jpg?v=2" width="1440" height="900" fetchpriority="high"
-        alt="Build 3D scenes with Python: a PyPrompt window on a Mac with the code for a solar system, completions open under the cursor, and its planets in 3D beside it.">
+  <div class="stage">
+    <div class="pair" aria-hidden="true">
+      <span class="py"><img src="/assets/home/py.png" alt="" width="200" height="175"><img class="blink" src="/assets/home/py-blink.png" alt="" width="61" height="40"></span>
+      <span class="prompt"><img src="/assets/home/prompt.png" alt="" width="200" height="175"><img class="blink" src="/assets/home/prompt-blink.png" alt="" width="71" height="38"></span>
     </div>
-  </figure>
+    <figure class="shot stage-mac">
+      <div class="window">
+        <!-- Phones show only the iPhone, so they don't load the Mac's picture. -->
+        <picture>
+          <source media="(max-width: 720px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          <img src="/assets/home/mac-scene.jpg" width="2000" height="1312" fetchpriority="high"
+            alt="PyPrompt on a Mac: the Python code for a solar system, with its planets in 3D beside it.">
+        </picture>
+      </div>
+    </figure>
+    <div class="device phone stage-phone">
+      <img src="/assets/home/iphone-scene.jpg" width="580" height="1260" fetchpriority="high"
+        alt="PyPrompt on an iPhone: the same solar system, with its Python code above and the planets in 3D below.">
+    </div>
+  </div>
 </header>
 
 <main>
 
-  <section class="feature" id="assistant">
-    <div class="copy reveal">
-      <p class="eyebrow">Just ask</p>
-      <h2>Describe it. The assistant builds it.</h2>
-      <p>Ask for a 3D model, a game or an interactive tool, and the assistant builds
-      it in your notebook, file or project. It also explains errors, drafts functions
-      and tidies up code.</p>
-      <ul class="points">
-        <li>You stay in control: review what it changes and decide what runs.</li>
-        <li>Type <kbd>/</kbd> to pick one of its skills.</li>
-        <li>Use Apple Intelligence, your own Claude or OpenAI API key, or your ChatGPT account.</li>
-      </ul>
-    </div>
-    <figure class="shot reveal" data-clip="assistant">
-      <div class="window">
-        <img src="/assets/home/mac-ai.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
-          alt="Edit your Python project with AI: the assistant beside a project's code, asked to add a Shuffle button. It lists what it read, then asks before running code.">
-      </div>
-      <figcaption>The assistant asks before it runs anything.</figcaption>
-    </figure>
-  </section>
-
-  <section class="feature" id="debug">
-    <div class="copy reveal">
-      <p class="eyebrow">Run and debug</p>
-      <h2>See every line's result. Stop on any line.</h2>
-      <p>Write <code>.py</code> files and see each line's result beside your code as
-      you edit. Click a line number to set a breakpoint, and Run stops there, ready to
-      Continue, Step Over, Step Into or Step Out.</p>
-      <ul class="points">
-        <li>Likely mistakes are underlined before you run, powered by Pyright.</li>
-        <li>A function's parameters appear as you call it, with its documentation.</li>
-        <li><code>breakpoint()</code> pauses a run too.</li>
-      </ul>
-    </div>
-    <figure class="shot reveal" data-clip="debug">
-      <div class="window">
-        <img src="/assets/home/hints.jpg?v=1" width="1360" height="770" loading="lazy" decoding="async"
-          alt="A notebook with a warning under an assert statement: the expression always evaluates to true.">
-      </div>
-      <figcaption>A likely mistake, underlined before the code runs.</figcaption>
-    </figure>
-  </section>
-
-  <section class="feature" id="git">
-    <div class="copy reveal">
-      <p class="eyebrow">Projects with Git</p>
-      <h2>When an idea outgrows one file.</h2>
-      <p>Make it a project. Start from a template and grow an app or a package across
-      as many files as you need, the same way Python developers work everywhere.</p>
-      <ul class="points">
-        <li>Commit as you go, and see exactly what changed.</li>
-        <li>Branch, push and pull, and publish to GitHub.</li>
-        <li>Clone any repository, and add pure-Python packages from PyPI.</li>
-      </ul>
-    </div>
-    <figure class="shot reveal" data-clip="git">
-      <div class="window">
-        <img src="/assets/home/mac-git.jpg?v=1" width="1440" height="900" loading="lazy" decoding="async"
-          alt="Review every change and commit with Git: the lines removed and added in a file, with a commit message below.">
-      </div>
-      <figcaption>What changed, line by line, before you commit it.</figcaption>
-    </figure>
-  </section>
-
-  <section class="feature" id="scenes">
-    <div class="copy reveal">
-      <p class="eyebrow">3D and interfaces</p>
-      <h2>Scenes, sliders and shaders in a few lines.</h2>
-      <p>Make 3D scenes with entities, components and systems that move them every
-      frame. Build interfaces with buttons, sliders and forms, and watch them work
-      beside your code.</p>
-      <ul class="points">
-        <li>Look around a scene with gestures.</li>
-        <li>Write Metal shaders, highlighted like your Python.</li>
-      </ul>
-    </div>
-    <figure class="shot reveal" data-clip="scenes">
-      <div class="window">
-        <img src="/assets/home/mac-ui.jpg?v=2" width="1440" height="900" loading="lazy" decoding="async"
-          alt="Build interactive UIs with a live preview: a color mixer project written in Python, its files, a swatch and three sliders live beside its code.">
-      </div>
-      <figcaption>A color mixer with live sliders, beside its code.</figcaption>
-    </figure>
-  </section>
-
-  <section class="feature" id="learn">
+  <section class="feature wide" id="learn">
     <div class="copy reveal">
       <p class="eyebrow">Learn Python</p>
-      <h2>Learn by writing it. Every lesson is free.</h2>
-      <p>Python Basics takes you from your first line of code to a task tracker in 74
-      short lessons. Each one guides you through changing working code, and checks
-      tell you the moment yours works.</p>
+      <h2>Learn by writing it.<br>Every lesson is free.</h2>
+      <p>New to programming? Python Basics takes you from your first line of code to a
+      task tracker in 74 short lessons. You change working code, and checks tell you
+      the moment yours works.</p>
       <ul class="points">
         <li>Over a hundred exercises, from easy to hard.</li>
-        <li>Already know Python? Take a practical tour of what's new in Python 3.15.</li>
         <li>In a lesson, the assistant gives hints instead of answers.</li>
+        <li>Already know Python? Take a tour of what's new in Python 3.15.</li>
       </ul>
     </div>
-    <figure class="shot reveal" data-clip="learn">
-      <div class="window">
-        <img src="/assets/home/mac-learn.jpg?v=2" width="1440" height="900" loading="lazy" decoding="async"
-          alt="Learn Python. Learn by doing: the first lesson of Python Basics, with its chapters beside it and a green All checks passed under the code.">
+    <div class="device ipad reveal">
+      <img src="/assets/home/ipad-learn.jpg" width="880" height="1173" loading="lazy" decoding="async"
+        alt="The first lesson of Python Basics on an iPad: a line of code that prints Hello, Python!, a green All checks passed below it, and the course's chapters beside it.">
+    </div>
+  </section>
+
+  <section class="band" id="build">
+    <div class="feature">
+      <div class="copy reveal">
+        <p class="eyebrow">Build native apps</p>
+        <h2>No Mac nearby?<br>Build your app anyway.</h2>
+        <p>Turn a project into a real iPhone and iPad app with its own icon, right from
+        your iPhone or iPad.</p>
+        <ol class="steps">
+          <li><strong>Build</strong> it in PyPrompt, and follow along on your Lock Screen.</li>
+          <li><strong>Try</strong> it on your own devices in TestFlight.</li>
+          <li><strong>Submit</strong> it to the App Store.</li>
+        </ol>
+        <p class="fine">Part of PyPrompt Pro. Needs an Apple Developer account. On a Mac,
+        you can build a Mac app or an Xcode project too.</p>
       </div>
-      <figcaption>The first of 74 lessons, checked.</figcaption>
+      <div class="device phone reveal">
+        <img src="/assets/home/iphone-build.jpg" width="600" height="1304" loading="lazy" decoding="async"
+          alt="An iPhone's Lock Screen with the three stages of building an app called Solar System: Compiling, Uploading, and Build 1 is ready.">
+      </div>
+    </div>
+  </section>
+
+  <section class="make" id="scenes">
+    <div class="copy reveal">
+      <p class="eyebrow">What you can make</p>
+      <h2>Games, widgets and tools, all in Python.</h2>
+      <p>Start from a template or an empty file, and see your code's result as you
+      write. Python is built in, so there's nothing to set up.</p>
+    </div>
+    <div class="row reveal">
+      <figure class="on-iphone"><div class="device phone"><img src="/assets/home/iphone-game.jpg" width="540" height="1173" loading="lazy" decoding="async"
+        alt="Fuse, a number puzzle written in Python, on an iPhone."></div><figcaption>A puzzle game, on iPhone</figcaption></figure>
+      <figure class="on-duo"><div class="device duo"><img src="/assets/home/duo-mixer.jpg" width="1060" height="746" loading="lazy" decoding="async"
+        alt="An unfolded iPhone Duo: a few lines of Python, and beside them their color mixer, a coral card over red, green and blue sliders."></div><figcaption>A color mixer, on iPhone Duo</figcaption></figure>
+      <figure class="on-ipad"><div class="device ipad"><img src="/assets/home/ipad-widgets.jpg" width="680" height="987" loading="lazy" decoding="async"
+        alt="An iPad's Home Screen with a large and a small widget, made in Python, that show today's planets."></div><figcaption>Widgets, on iPad</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="feature flip" id="assistant">
+    <div class="copy reveal">
+      <p class="eyebrow">Just ask</p>
+      <h2>Describe it.<br>AI builds it.</h2>
+      <p>Ask for a game, a 3D model or a small tool, and the assistant writes it in your
+      project. It explains errors and tidies up code too.</p>
+      <ul class="points">
+        <li>You review what it changes and decide what runs.</li>
+        <li>Use Apple Intelligence, your ChatGPT account, or your own Claude or OpenAI API key.</li>
+      </ul>
+      <p class="fine">Part of PyPrompt Pro. Hints in lessons are free.</p>
+    </div>
+    <figure class="shot reveal">
+      <div class="window">
+        <img src="/assets/home/ipad-assistant.jpg" width="780" height="1246" loading="lazy" decoding="async"
+          alt="A chat that asks for a low-poly lighthouse by the sea as a 3D scene: pictures of it by night and by day, and the steps it took to build it.">
+      </div>
     </figure>
   </section>
 
-  <section class="more" aria-label="More">
-    <div class="card reveal">
-      <h3>Hints as you type</h3>
-      <p>PyPrompt checks your code while you write. Suggestions help you finish
-      names, each with its documentation.</p>
+  <section class="tools" aria-label="Tools">
+    <div class="tool reveal" id="debug">
+      <div class="window"><img src="/assets/home/warning.jpg" width="1160" height="657" loading="lazy" decoding="async"
+        alt="A notebook with a warning under a line of code: the expression always evaluates to true."></div>
+      <h3>Find mistakes early</h3>
+      <p>Likely mistakes are underlined before you run. Set a breakpoint to stop on any
+      line, and step through from there.</p>
     </div>
-    <div class="card reveal">
-      <h3>Keep the why with the code</h3>
-      <p>Add Markdown notes between Python cards, with Mermaid diagrams drawn right
-      in them. A notebook's timeline restores an earlier version.</p>
-    </div>
-    <div class="card reveal">
-      <h3>Make something useful</h3>
-      <p>Fetch data from the web, play sounds, or run Python from Shortcuts. Your
-      code runs on your Mac.</p>
-    </div>
-    <div class="card reveal">
-      <h3>Pick up where you left off</h3>
-      <p>Each notebook and file opens in a window of its own, with its own
-      variables. Share a notebook with a link for someone else to run.</p>
+    <div class="tool reveal" id="git">
+      <div class="window"><img src="/assets/home/mac-changes.jpg" width="1160" height="657" loading="lazy" decoding="async"
+        alt="The changes in a file before a commit, with the removed lines in red and the added ones in green."></div>
+      <h3>Keep every version with Git</h3>
+      <p>See what changed, commit it, and publish to GitHub. Add pure&#8209;Python packages
+      from PyPI when you need them.</p>
+      <p class="fine">Git is part of PyPrompt Pro.</p>
     </div>
   </section>
 
   <section class="everywhere" id="everywhere">
     <div class="copy reveal">
       <p class="eyebrow">Everywhere</p>
-      <h2>One app, every Apple device.</h2>
-      <p>iCloud keeps your notebooks, files and progress on all your devices.
-      PyPrompt is on iPhone, iPad and Apple Vision Pro too, and your projects run
-      on Apple Watch.</p>
+      <h2>Start on one device, continue on another.</h2>
+      <p>PyPrompt is on iPhone, iPad, Mac and Apple Vision Pro, and your projects run on
+      Apple Watch. iCloud keeps your projects, notebooks and progress in
+      sync.</p>
     </div>
-    <div class="family reveal">
-      <figure class="on ipad"><img src="/assets/home/ipad-ui.jpg?v=2" width="900" height="1200" loading="lazy" decoding="async"
-        alt="Build interactive UIs with a live preview: the color mixer on iPad."><figcaption>iPad</figcaption></figure>
-      <figure class="on iphone"><img src="/assets/home/iphone-ui.jpg?v=1" width="600" height="1298" loading="lazy" decoding="async"
-        alt="The same color mixer on iPhone."><figcaption>iPhone</figcaption></figure>
-      <figure class="on vision"><img src="/assets/home/vision-scene.jpg?v=1" width="1440" height="810" loading="lazy" decoding="async"
-        alt="Step inside your scene: the Solar System project's code in a window on Apple Vision Pro, its Sun and planets around you."><figcaption>Apple Vision Pro</figcaption></figure>
-    </div>
+    <figure class="shot reveal">
+      <div class="scene"><div class="window"><picture>
+        <source media="(max-width: 720px)" srcset="/assets/home/vision-planets.jpg" width="1040" height="780">
+        <img src="/assets/home/vision-scene.jpg" width="2000" height="1125" loading="lazy" decoding="async"
+        alt="PyPrompt on Apple Vision Pro: a project's code in a window in a living room, with Saturn, Earth and Mars floating beside it."></picture></div>
+      <div class="device watch"><img src="/assets/home/watch-scene.jpg" width="300" height="358" loading="lazy" decoding="async"
+        alt="A project on Apple Watch: planets on their orbits around the Sun."></div></div>
+      <figcaption>Planets in your room, and on your wrist.</figcaption>
+    </figure>
   </section>
 
 </main>
 
-<section class="cta" id="download">
-  <img class="cta-icon" src="/assets/app-icon.png" alt="" width="76" height="76">
-  <h2>Free to learn.</h2>
-  <p>Every lesson, exercise and the Playground are free. PyPrompt Pro adds
-  projects, Git, Mac apps, the assistant and unlimited notebooks, with a free
-  trial.</p>
-  <p class="get">
-    <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
-      src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
-  </p>
-  <p class="also">Also on iPhone, iPad and Apple Vision Pro</p>
+<section class="cta" id="download" aria-labelledby="download-title">
+  <div class="pair" aria-hidden="true">
+    <span class="py"><img src="/assets/home/py.png" alt="" width="200" height="175" loading="lazy"></span>
+    <span class="prompt"><img src="/assets/home/prompt.png" alt="" width="200" height="175" loading="lazy"></span>
+  </div>
+  <h2 id="download-title">Your first lesson is waiting.</h2>
+  <p>Every lesson and exercise is free, and so are your first three projects, notebooks
+  and playgrounds. PyPrompt Pro lifts the limits and adds native apps, Git and the
+  assistant everywhere, free for the first two weeks.</p>
   <p class="get">
     <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
       src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+    <a class="badge" href="https://apps.apple.com/app/id6780550972"><img
+      src="/assets/badge-mac-app-store.svg" alt="Download on the Mac App Store" width="187" height="48"></a>
   </p>
 </section>
 
@@ -229,27 +228,26 @@
     <a href="/support/">Support</a>
     <a href="/privacy/">Privacy Policy</a>
   </nav>
-  <p>© 2026 Tibor Felföldy</p>
+  <p>© 2027 Tibor Felföldy</p>
 </footer>
 
 <script>
 (function () {
   if (PyPromptMoved) return;
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var watch = "IntersectionObserver" in window;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
 
-  // Sections fade in as they are reached.
-  var reveals = document.querySelectorAll(".reveal");
-  if (calm || !watch) {
-    reveals.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    reveals.forEach(function (el) { seen.observe(el); });
-  }
+  // What is still below the screen fades in as it's reached. Only this hides it,
+  // so without the script everything just shows.
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { entry.target.classList.remove("waits"); seen.unobserve(entry.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add("waits");
+    seen.observe(el);
+  });
 })();
 </script>
 </body>

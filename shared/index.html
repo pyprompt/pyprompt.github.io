@@ -33,10 +33,11 @@
 <meta property="og:title" content="A Python notebook, shared with you">
 <meta property="og:description" content="Open it in PyPrompt to read it, change it and run it.">
 <meta property="og:image" content="https://pyprompt.github.io/assets/share-preview.png">
+<meta name="theme-color" content="#2b2b2d">
 <link rel="icon" href="/assets/app-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/shared/shared.css">
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/shared/shared.css?v=2">
 <script>
   // Runs before the page paints, so the right options are there from the start.
   var PyPromptShared = (function () {
@@ -73,12 +74,17 @@
 </script>
 </head>
 <body>
-<main class="shared">
-  <a class="brand" href="/">
-    <img src="/assets/app-icon.png" alt="" width="32" height="32">
-    <span>PyPrompt</span>
-  </a>
+<header class="site-top">
+  <nav aria-label="Site">
+    <a class="site-brand" href="/"><img src="/assets/app-icon.svg" alt="" width="30" height="30">PyPrompt</a>
+    <span class="site-links">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </span>
+  </nav>
+</header>
 
+<main class="shared">
   <div class="when-id">
     <h1>A Python notebook, shared with you</h1>
     <p class="tagline">Read the code, change it, and run it when you choose.</p>
@@ -173,16 +179,15 @@ Hello, Guido!</span></div>
     <p class="installed">Already have PyPrompt?
       <a id="app-link" href="pyprompt://shared">Open this notebook in the app</a>.</p>
   </section>
-
-  <footer>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy Policy</a>
-    </nav>
-    <p>© 2026 Tibor Felföldy</p>
-  </footer>
 </main>
+
+<footer class="site-foot">
+  <nav aria-label="Links">
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy Policy</a>
+  </nav>
+  <p>© 2027 Tibor Felföldy</p>
+</footer>
 
 <script>
   (function () {

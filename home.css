@@ -1,10 +1,9 @@
 /* The landing page. It doesn't load /style.css, which belongs to the support,
    privacy and open pages: everything the home page needs is here.
 
-   The hero and the closing band are dark in both appearances, in the style of
-   the App Store screenshots; the sections between follow the system's. Every
-   picture of the app is a dark window, so each sits on a soft glow that keeps
-   it from floating on a light page. */
+   The hero, the band about building apps and the closing one are dark in both
+   appearances, in the style of the App Store screenshots; the sections between
+   follow the system's. */
 
 :root {
   color-scheme: light dark;
@@ -27,7 +26,7 @@
   --rounded: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --text: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-  --page: 1280px;
+  --page: 1120px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
 }
 
@@ -62,6 +61,7 @@ body {
   font: 17px/1.55 var(--text);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -105,23 +105,25 @@ code, kbd {
     radial-gradient(ellipse 70% 55% at 16% 0%, rgba(255, 212, 59, 0.13) 0%, rgba(255, 212, 59, 0) 60%),
     radial-gradient(ellipse 70% 55% at 84% 0%, rgba(75, 139, 190, 0.2) 0%, rgba(75, 139, 190, 0) 60%),
     linear-gradient(180deg, #343437 0%, #2b2b2d 40%, #19191b 100%);
-  padding: 0 var(--gutter) clamp(3rem, 7vw, 5.5rem);
+  padding: 0 var(--gutter) clamp(3.5rem, 7vw, 6rem);
   --accent: var(--yellow);
 }
 
 .top {
   max-width: var(--page);
   margin: 0 auto;
-  padding: 1.1rem 0;
+  padding: 0.7rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+/* Links are at least 44px tall, to be easy to tap. */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  min-height: 44px;
   color: inherit;
   text-decoration: none;
   font: 700 1.15rem/1 var(--rounded);
@@ -134,6 +136,7 @@ code, kbd {
 }
 
 .top-links a {
+  padding: 0.65rem 0;
   color: var(--ink-muted);
   text-decoration: none;
   font-size: 0.92rem;
@@ -167,7 +170,7 @@ h1 span {
   color: var(--ink-muted);
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .get {
@@ -199,7 +202,7 @@ h1 span {
   font-size: 0.95rem;
 }
 
-/* A picture of the app: an App Store screenshot, so the frame is only its
+/* A picture of the app in a window: the frame is only its
    corners, a rim and a shadow. The corner follows the figure's width. */
 
 .shot {
@@ -210,8 +213,8 @@ h1 span {
 .window {
   position: relative;
   overflow: hidden;
-  border-radius: 14px;
-  border-radius: 2cqw;
+  border-radius: 12px;
+  border-radius: max(12px, 1.6cqw);
   background: #1e1e20;
   box-shadow: 0 0 0 1px var(--window-rim), var(--window-shadow);
 }
@@ -225,28 +228,148 @@ h1 span {
 .shot figcaption {
   margin-top: 1rem;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   text-align: center;
 }
 
-.hero-shot {
-  max-width: 1120px;
+/* A device around a screen capture. Its sizes follow its own width: --bezel
+   and --corner are all that differs, and an iPhone has its island. */
+
+.device {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
   margin: 0 auto;
 }
 
-.hero-shot::before {
-  content: "";
-  position: absolute;
-  inset: 8% -6% -4%;
-  background: radial-gradient(closest-side, rgba(75, 139, 190, 0.35), rgba(75, 139, 190, 0));
-  filter: blur(30px);
+.device img {
+  width: 100%;
+  border: var(--bezel) solid #0a0a0b;
+  border-radius: var(--corner);
+  background: #0a0a0b;
+  box-shadow: 0 0 0 1px #55555c, var(--window-shadow);
 }
 
-.hero-shot .window {
+.phone {
+  --bezel: 2.6cqw;
+  --corner: 16cqw;
+  width: min(100%, 300px);
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  top: 5.6cqw;
+  left: 50%;
+  width: 27cqw;
+  height: 7.8cqw;
+  margin-left: -13.5cqw;
+  border-radius: 4cqw;
+  background: #000;
+}
+
+.ipad {
+  --bezel: 2.8cqw;
+  --corner: 5.6cqw;
+}
+
+.duo {
+  --bezel: 1.7cqw;
+  --corner: 6.6cqw;
+}
+
+.watch {
+  --bezel: 5cqw;
+  --corner: 27cqw;
+}
+
+/* The crown. */
+.watch::before {
+  content: "";
+  position: absolute;
+  top: 27%;
+  right: -3.5cqw;
+  width: 6cqw;
+  height: 19cqw;
+  border-radius: 2cqw;
+  background: #55555c;
+}
+
+.watch img {
+  position: relative;
+}
+
+/* The hero's picture: a Mac window with an iPhone in front, and Py and Prompt
+   on the window's edge. */
+
+.stage {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(1.5rem, 3.5vw, 3rem) 0;
+  padding-right: 7%;
+}
+
+.stage .window {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 40px 100px -20px rgba(0, 0, 0, 0.85), 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-/* Features: copy beside a window, sides alternating. */
+.stage-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 23%;
+}
+
+/* Py and Prompt, the assistant's characters, as the app draws them. */
+
+.pair {
+  display: flex;
+  justify-content: center;
+}
+
+.pair span {
+  position: relative;
+  width: 88px;
+}
+
+.pair .prompt {
+  margin-left: -10px;
+}
+
+.stage .pair {
+  position: absolute;
+  z-index: 1;
+  right: 18%;
+  top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: -62px;
+}
+
+.blink {
+  position: absolute;
+  opacity: 0;
+  animation: blink 7s infinite;
+}
+
+.py .blink {
+  left: 36.46%;
+  top: 33.93%;
+  width: 30.73%;
+}
+
+.prompt .blink {
+  left: 29.17%;
+  top: 44.64%;
+  width: 35.42%;
+  animation-delay: 2.6s;
+}
+
+@keyframes blink {
+  0%, 97.5% { opacity: 0; }
+  97.6%, 99.9% { opacity: 1; }
+}
+
+/* Features: copy beside a picture. */
 
 main {
   padding: 0 var(--gutter);
@@ -257,21 +380,65 @@ main {
   margin: 0 auto;
   padding: clamp(4rem, 9vw, 7.5rem) 0;
   display: grid;
-  grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
 }
 
-.feature:nth-of-type(even) {
-  grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr);
+.feature.flip {
+  grid-template-columns: minmax(0, 6.6fr) minmax(0, 4.6fr);
 }
 
-.feature:nth-of-type(even) .copy {
+.feature.wide {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+
+.flip .copy {
   order: 2;
 }
 
-.feature + .feature {
-  border-top: 1px solid var(--rule);
+/* Building apps gets a dark band of its own, edge to edge. */
+
+.band {
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  color: var(--ink);
+  background: #232326;
+  background-image:
+    radial-gradient(ellipse 50% 80% at 78% 50%, rgba(110, 118, 255, 0.2) 0%, rgba(110, 118, 255, 0) 70%),
+    linear-gradient(180deg, #2b2b2d 0%, #19191b 100%);
+  --accent: var(--yellow);
+  --muted: var(--ink-muted);
+}
+
+.steps {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 1rem;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 2.75rem;
+  min-height: 1.8rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.05rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--yellow);
+  font: 700 0.95rem/1.8rem var(--rounded);
+  text-align: center;
 }
 
 .eyebrow {
@@ -294,6 +461,11 @@ h2 {
   text-wrap: pretty;
 }
 
+.copy > p.fine:not(.eyebrow) {
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+}
+
 .points {
   margin-top: 1.5rem;
   padding: 0;
@@ -306,6 +478,7 @@ h2 {
 .points li {
   position: relative;
   padding-left: 1.5rem;
+  text-wrap: pretty;
 }
 
 .points li::before {
@@ -329,81 +502,111 @@ h2 {
 .feature .shot::before {
   content: "";
   position: absolute;
-  inset: -10% -8%;
-  background: radial-gradient(closest-side, var(--glow-a), transparent);
+  inset: -6% -4%;
+  background: radial-gradient(closest-side, var(--glow-b), transparent);
   filter: blur(20px);
   pointer-events: none;
 }
 
-.feature:nth-of-type(even) .shot::before {
-  background: radial-gradient(closest-side, var(--glow-b), transparent);
-}
+/* What you can make: an iPhone, an iPhone Duo and an iPad, standing on one
+   line. Their widths keep their sizes in proportion. */
 
-/* The rest, as four cards. */
-
-.more {
+.make, .everywhere {
   max-width: var(--page);
   margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2rem) 0 clamp(4rem, 9vw, 7rem);
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+}
+
+.make .copy, .everywhere .copy {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.row {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 232fr) minmax(0, 540fr) minmax(0, 348fr);
+  align-items: end;
+  column-gap: clamp(1.5rem, 4.5vw, 4rem);
 }
 
-.card {
-  padding: 1.5rem;
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: inset 0 0 0 1px var(--rule);
+.row figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-items: end;
 }
 
-.card h3 {
-  font: 700 1.1rem/1.25 var(--rounded);
+.row figcaption {
+  align-self: start;
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A tall chat. */
+#assistant .window {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Two smaller pictures, side by side. */
+
+.tools {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 0 clamp(4rem, 9vw, 7.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.tool .window {
+  box-shadow: 0 0 0 1px var(--window-rim), 0 16px 40px -18px rgba(20, 22, 40, 0.4);
+}
+
+.tool h3 {
+  margin-top: 1.5rem;
+  font: 700 1.3rem/1.25 var(--rounded);
   letter-spacing: -0.01em;
 }
 
-.card p {
-  margin-top: 0.6rem;
+.tool p {
+  margin-top: 0.5rem;
+  max-width: 34rem;
   color: var(--muted);
+  text-wrap: pretty;
+}
+
+.tool p.fine {
   font-size: 0.95rem;
 }
 
-/* Everywhere: the App Store screenshots of the other devices side by side,
-   each column as wide as its picture's aspect ratio so all three are the same
-   height. */
-
 .everywhere {
-  max-width: var(--page);
-  margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7rem) 0;
   border-top: 1px solid var(--rule);
 }
 
-.everywhere .copy {
-  max-width: 44rem;
-  margin: 0 auto;
-  text-align: center;
+.everywhere .shot {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-.family {
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  display: grid;
-  grid-template-columns: 0.75fr 0.462fr 1.778fr;
-  gap: clamp(0.75rem, 2vw, 1.5rem);
-  align-items: start;
+/* In front of the picture's corner, as the iPhone is in the hero. */
+.everywhere .scene {
+  position: relative;
 }
 
-.on img {
-  width: 100%;
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--window-rim), var(--window-shadow);
+.everywhere figcaption {
+  margin-top: 1.6rem;
 }
 
-.on figcaption {
-  margin-top: 0.9rem;
-  color: var(--muted);
-  font-size: 0.88rem;
-  text-align: center;
+.everywhere .watch {
+  position: absolute;
+  right: -1.5%;
+  bottom: -8%;
+  width: clamp(88px, 15%, 156px);
 }
 
 /* Closing band */
@@ -419,35 +622,25 @@ h2 {
   text-align: center;
 }
 
-.cta-icon {
-  margin: 0 auto 1.5rem;
+.cta .pair {
+  margin-bottom: 1.25rem;
 }
 
 .cta h2 {
   font-size: clamp(2.2rem, 4.6vw, 3.4rem);
 }
 
-.cta > p:not(.get):not(.also) {
+.cta > p:not(.get) {
   max-width: 40rem;
   margin: 1.25rem auto 0;
   color: var(--ink-muted);
   text-wrap: pretty;
 }
 
-.also {
-  margin-top: 1.5rem;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
-}
-
-.also + .get {
-  margin-top: 0.25rem;
-}
-
 .foot {
   background: #2b2b2d;
   color: #9a9aa2;
-  padding: 1.5rem var(--gutter) 2.5rem;
+  padding: 1rem var(--gutter) 2rem;
   font-size: 0.85rem;
   text-align: center;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -457,10 +650,11 @@ h2 {
   display: flex;
   justify-content: center;
   gap: 1.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
 }
 
 .foot a {
+  padding: 0.75rem 0;
   color: #c9c9d0;
   text-decoration: none;
 }
@@ -469,49 +663,114 @@ h2 {
   text-decoration: underline;
 }
 
-/* Sections fade in as they're reached; only when the page's script is there
-   to bring them in. */
+/* Sections fade in once, as they're reached: the page's script makes them wait.
+   The text rises a little, pictures stay in place. */
 
-.js .reveal {
+.reveal {
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.waits {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.js .reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
-@media (max-width: 960px) {
-  .more {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.copy.reveal.waits {
+  transform: translateY(10px);
 }
 
 @media (max-width: 720px) {
-  .family {
-    grid-template-columns: 0.75fr 0.462fr;
-  }
-
-  .vision {
-    grid-column: 1 / -1;
-  }
-
-  .feature, .feature:nth-of-type(even) {
+  .feature, .feature.flip, .feature.wide {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .feature:nth-of-type(even) .copy {
+  .flip .copy {
     order: 0;
   }
 
-  .more {
+  .tools {
     grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
   }
 
   .top-links {
     gap: 1.1rem;
+  }
+
+  /* Only the iPhone, with Py and Prompt on top of it. */
+  .stage {
+    padding: 44px 0 0;
+  }
+
+  .stage-mac {
+    display: none;
+  }
+
+  .stage-phone {
+    position: relative;
+    right: auto;
+    width: min(72vw, 300px);
+  }
+
+  .stage .pair {
+    top: 44px;
+    right: 0;
+    left: 0;
+    margin-top: -50px;
+  }
+
+  .stage .pair span {
+    width: 70px;
+  }
+
+  /* The row scrolls by itself, from edge to edge. */
+  .row {
+    display: flex;
+    gap: 1.25rem;
+    margin-right: calc(-1 * var(--gutter));
+    margin-left: calc(-1 * var(--gutter));
+    /* Room for the shadows, which scrolling would cut off. */
+    margin-bottom: -3rem;
+    padding: 4px var(--gutter) 3rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .row figure {
+    display: block;
+    flex: none;
+    scroll-snap-align: center;
+  }
+
+  .row .on-iphone {
+    width: 226px;
+  }
+
+  .row .on-duo {
+    width: min(86vw, 400px);
+  }
+
+  .row .on-ipad {
+    width: min(80vw, 330px);
+  }
+
+  /* Its upper half, with the widgets. */
+  .row .ipad img {
+    aspect-ratio: 680 / 455;
+    object-fit: cover;
+    object-position: top;
+    border-bottom: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  /* Below the planets, not over them. */
+  .everywhere .watch {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 120px;
+    margin-top: 1.5rem;
   }
 }
 
@@ -520,9 +779,16 @@ h2 {
     scroll-behavior: auto;
   }
 
-  .js .reveal {
+  .reveal.reveal.waits {
     opacity: 1;
     transform: none;
+  }
+
+  .reveal {
     transition: none;
+  }
+
+  .blink {
+    animation: none;
   }
 }

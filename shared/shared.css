@@ -5,18 +5,6 @@
    "p-other") and "no-id" when the link carries no notebook. With no script at
    all, only the options that need nothing from it are shown. */
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 2.25rem;
-  color: var(--fg);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
 .shared h1 {
   font-size: clamp(1.9rem, 7vw, 2.4rem);
   line-height: 1.12;

@@ -23,10 +23,11 @@
 <meta property="og:title" content="A Python project, shared with you">
 <meta property="og:description" content="Open it in PyPrompt to see its code and run it.">
 <meta property="og:image" content="https://pyprompt.github.io/assets/share-preview.png">
+<meta name="theme-color" content="#2b2b2d">
 <link rel="icon" href="/assets/app-icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/open/open.css?v=2">
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/open/open.css?v=3">
 <script>
   // Runs before the page paints, so the right options are there from the start.
   var PyPromptProject = (function () {
@@ -122,6 +123,16 @@
 </script>
 </head>
 <body>
+<header class="site-top">
+  <nav aria-label="Site">
+    <a class="site-brand" href="/"><img src="/assets/app-icon.svg" alt="" width="30" height="30">PyPrompt</a>
+    <span class="site-links">
+      <a href="/support/">Support</a>
+      <a href="/privacy/">Privacy</a>
+    </span>
+  </nav>
+</header>
+
 <main class="open-page">
   <div class="open-layout">
     <div class="open-column">
@@ -189,24 +200,24 @@
     </aside>
   </div>
 
-  <footer>
-    <div class="get">
-      <a class="brand" href="/">
-        <img src="/assets/app-icon.png" alt="" width="28" height="28">
-        <span><b>PyPrompt</b> · Python on iPhone, iPad, Mac and Apple Vision Pro</span>
-      </a>
-      <!-- The same link opens the Mac App Store on a Mac, whose row has that badge. -->
-      <a class="store-badge store-badge-footer" href="https://apps.apple.com/app/id6780550972"><img
-        src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
-    </div>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy Policy</a>
-    </nav>
-    <p>© 2026 Tibor Felföldy</p>
-  </footer>
+  <div class="get">
+    <a class="brand" href="/">
+      <img src="/assets/app-icon.png" alt="" width="28" height="28">
+      <span><b>PyPrompt</b> · Python on iPhone, iPad, Mac and Apple Vision Pro</span>
+    </a>
+    <!-- The same link opens the Mac App Store on a Mac, whose row has that badge. -->
+    <a class="store-badge store-badge-footer" href="https://apps.apple.com/app/id6780550972"><img
+      src="/assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+  </div>
 </main>
+
+<footer class="site-foot">
+  <nav aria-label="Links">
+    <a href="/support/">Support</a>
+    <a href="/privacy/">Privacy Policy</a>
+  </nav>
+  <p>© 2027 Tibor Felföldy</p>
+</footer>
 
 <script src="/open/project.js?v=2"></script>
 <script>
